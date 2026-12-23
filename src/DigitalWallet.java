@@ -48,4 +48,32 @@ public class DigitalWallet {
             this.paymentLimit = value;
         }
     }
+
+    private boolean isValidAmount(double amount) {
+        return amount > 0 && Double.isFinite(amount);
+    }
+
+    public boolean topUp(double amount) {
+        if (!isValidAmount(amount) || !Double.isFinite(balance + amount)) {
+            return false;
+        }
+        balance += amount;
+        return true;
+    }
+
+    public boolean makePayment(double amount) {
+        if (!isValidAmount(amount) || amount > balance || amount > paymentLimit) {
+            return false;
+        }
+        balance -= amount;
+        return true;
+    }
+
+    @Override
+    public String toString() {
+        return "ID: " + walletId
+                + ", Name: " + username
+                + ", State: " + balance
+                + ", Limit: " + paymentLimit;
+    }
 }
